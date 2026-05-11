@@ -1,0 +1,74 @@
+MIT License
+===========
+
+lmchat - LM Studio chat client for ELKS / 8088
+-----------------------------------------------
+Copyright (c) 2026 Spencer and contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+Third-party: jsmn JSON tokenizer
+---------------------------------
+jsmn is a minimalistic JSON parser/tokenizer written in C.
+Source:  https://github.com/zserge/jsmn
+Author:  Serge Zaitsev
+License: MIT (reproduced below)
+
+Copyright (c) 2010 Serge Zaitsev
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+Acknowledgements
+----------------
+- ELKS (Embeddable Linux Kernel Subset) v0.9.0
+  https://github.com/ghaerr/elks
+  The networking layer (net.c) is derived from the urlget utility in
+  elkscmd/inet/urlget/, originally by Michael Temari (2000) and ported to
+  ELKS by Harry Kalogirou. ELKS is distributed under the GNU GPL v2.
+
+- jsmn JSON tokenizer
+  https://github.com/zserge/jsmn
+  Chosen for this project because it is ~200 lines of C89, requires NO
+  dynamic memory allocation, has NO external dependencies (not even libc),
+  and has been tested on embedded targets (x86, ARM, AVR). The token array
+  of 64 entries costs only 512 bytes on a 16-bit system - ideal for the
+  8088 small memory model.
+
+- ia16-elf-gcc / gcc-ia16
+  https://github.com/tkchia/gcc-ia16
+  TK Chia's GCC port for 16-bit Intel IA-16 targets, used as the
+  cross-compiler for this project.

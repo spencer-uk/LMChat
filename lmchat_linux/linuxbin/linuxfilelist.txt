@@ -1,0 +1,51 @@
+# lmchat_linux/linuxbin/ — vendored toolchain manifest
+# =====================================================
+#
+# The four .deb files listed below are required to build lmchat for ELKS
+# inside the Docker image. They are intentionally NOT committed to git
+# (see ../.gitignore / ../.cursorignore); recreate this folder by
+# downloading each file from the URL given just above its hash line.
+#
+# All packages are Ubuntu jammy amd64 builds from TK Chia's PPA:
+#   https://launchpad.net/~tkchia/+archive/ubuntu/build-ia16/+packages
+#
+# Versions must match each other (same publish date). If you bump one,
+# regenerate every hash in this file and bump them all together.
+#
+# Verifying after download
+# ------------------------
+#   cd lmchat_linux/linuxbin
+#   sha256sum -c linuxfilelist.txt        # Linux
+#   shasum -a 256 -c linuxfilelist.txt    # macOS
+#
+# A successful run prints "<filename>: OK" for every .deb. URL and comment
+# lines start with '#' and are ignored by sha256sum / shasum -c.
+#
+# Re-downloading from scratch
+# ---------------------------
+# On any machine with curl (follow redirects with -L; Launchpad returns 303
+# to launchpadlibrarian.net):
+#
+#   for url in $(grep -oE 'https?://[^ ]+' linuxfilelist.txt); do
+#       curl -LO "$url"
+#   done
+#   sha256sum -c linuxfilelist.txt
+#
+# On a machine where apt works (after adding the PPA):
+#
+#   apt-get download binutils-ia16-elf gcc-ia16-elf \
+#                    libnewlib-ia16-elf elks-libc-gcc-ia16-elf
+#
+# then copy the resulting .deb files here.
+
+# https://launchpad.net/~tkchia/+archive/ubuntu/build-ia16/+files/binutils-ia16-elf_2.39-20260423.22-ppa260423230~jammy_amd64.deb
+18cc7be45774f84ef3cc8d944f7177747cb579c2e93d446ce75c20f4e71cb7e0  binutils-ia16-elf_2.39-20260423.22-ppa260423230~jammy_amd64.deb
+
+# https://launchpad.net/~tkchia/+archive/ubuntu/build-ia16/+files/gcc-ia16-elf_6.3.0-20260423.05-ppa260423073~jammy_amd64.deb
+b2607011a29a3df1eee79a0a6e54a0ebc4a03d8c29bc4a4cf9a99f09a4627fa7  gcc-ia16-elf_6.3.0-20260423.05-ppa260423073~jammy_amd64.deb
+
+# https://launchpad.net/~tkchia/+archive/ubuntu/build-ia16/+files/libnewlib-ia16-elf_2.4.0-20260316.15-stage1gcc6.3.0-20260423.05-binutils2.39-20260422.16-ppa260423060~jammy_amd64.deb
+13c95f7ea0df1f627ea2e05eb2e980a79912a98dc5265c430b31e3f10a374a45  libnewlib-ia16-elf_2.4.0-20260316.15-stage1gcc6.3.0-20260423.05-binutils2.39-20260422.16-ppa260423060~jammy_amd64.deb
+
+# https://launchpad.net/~tkchia/+archive/ubuntu/build-ia16/+files/elks-libc-gcc-ia16-elf_0.9.0-20260419.14.4-stage1gcc6.3.0-20260423.05-binutils2.39-20260422.16-ppa260423071~jammy_amd64.deb
+dd4e5034e0808fd737725505533536dd53278345f9ce5455288a8be4469b5807  elks-libc-gcc-ia16-elf_0.9.0-20260419.14.4-stage1gcc6.3.0-20260423.05-binutils2.39-20260422.16-ppa260423071~jammy_amd64.deb
