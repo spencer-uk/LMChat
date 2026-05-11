@@ -1,4 +1,4 @@
-# lmchat
+# LMChat
 
 **The world's first [LM Studio](https://lmstudio.ai/) AI client built for
 V20-class processors and fully IBM PC compatible machines.**
@@ -42,9 +42,7 @@ clone beyond what its designers could have imagined:
   series of code-and-language models. Equally local, equally free, with
   an Apache 2.0 license.
 
-Both models run on a separate machine on the LAN. The Dubai XT Clone just sends
-HTTP. It is possibly the slowest piece of hardware in any conversation
-it participates in, and that is fine. It works!
+Both models run on a separate machine on the LAN, any other model can be used.
 
 ---
 
@@ -69,7 +67,7 @@ flowchart LR
 - `lmchat` parses the JSON with [jsmn](https://github.com/zserge/jsmn)
   and prints the assistant's message.
 
-That is the entire program.
+Hope you Enjoy!
 
 ---
 
